@@ -30,9 +30,9 @@ Full outage taxonomy: [CLOUD_ROUTINES_AUTH.md](CLOUD_ROUTINES_AUTH.md).
 
 ## Where each routine's content went
 
-The prompt bodies live in `dryvist/ai-llm-prompts` under `automation/`, now at
-`status: retired`. Each carries a `source_history` note naming its destination.
-Nothing was deleted; the catalog is the history.
+The prompt bodies live in `jpe-ai-agents/ai-llm-prompts` under `automation/`,
+now at `status: retired`. Each carries a `source_history` note naming its
+destination. Nothing was deleted; the catalog is the history.
 
 **`estate-briefing`** — the daily briefing was already duplicated by the Hermes
 `github-triage` and daily-summary jobs. The weekly weighted scorecard moved to

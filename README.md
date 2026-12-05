@@ -14,7 +14,7 @@ be reused. [DESIGN.md](DESIGN.md) keeps the origin story and the lessons.
 | --- | --- | --- |
 | [issue-solver][is] | `0 0,12 * * *` | Solve one Linear task, open one PR |
 
-[is]: vendor/ai-llm-prompts/automation/issue-solver.md
+[is]: https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/automation/issue-solver.md
 
 It runs in GitHub Actions on a GitHub App installation token. It never touched
 the cloud-routine substrate, which is why it kept working through the outage
@@ -24,12 +24,12 @@ demand without waiting for the cron.
 ## How it fits together
 
 ```text
-dryvist/ai-llm-prompts            the prompt body lives here
+jpe-ai-agents/ai-llm-prompts      the prompt body lives here
   automation/issue-solver.md
         |
-        |  pinned as a submodule
+        |  checked out by the shared checkout-prompts action
         v
-vendor/ai-llm-prompts             this repo's pinned copy
+vendor/ai-llm-prompts             the run's copy
         |
         |  scripts/render-routine.sh issue-solver
         v
@@ -46,7 +46,7 @@ change here.
 
 ### Files that matter
 
-- `routines/registry.yaml` — the pinned catalog commit and the prompt filename.
+- `routines/registry.yaml` — the catalog repository and the prompt filename.
 - `scripts/render-routine.sh` — strips OKF frontmatter, expands
   `<!-- include: fragment-<name>.md -->` markers.
 - `.github/workflows/issue-solver.yml` — the scheduled run.
@@ -55,16 +55,14 @@ change here.
 
 ## Installation
 
-Clone with the submodule — without it there is no prompt to render:
+Clone the prompt catalog into `vendor/` — without it there is no prompt to render:
 
 ```bash
-git clone --recurse-submodules git@github.com:dryvist/claude-code-routines.git
+git clone git@github.com:dryvist/claude-code-routines.git
 cd claude-code-routines
+git clone https://github.com/jpe-ai-agents/ai-llm-prompts.git vendor/ai-llm-prompts
 scripts/render-routine.sh issue-solver   # prints the rendered prompt
 ```
-
-An existing clone that predates the submodule needs
-`git submodule update --init vendor/ai-llm-prompts`.
 
 Running the workflow needs five configured GitHub values. The App token is
 minted per run and scoped to the permissions that run actually uses; there is
@@ -98,9 +96,6 @@ gh run watch --repo dryvist/claude-code-routines
 
 **Change what it says.** The prompt text belongs to the catalog, so:
 
-1. Open a PR against `dryvist/ai-llm-prompts` changing
+1. Open a PR against `jpe-ai-agents/ai-llm-prompts` changing
    `automation/issue-solver.md`.
-2. After it merges, advance the `vendor/ai-llm-prompts` submodule **and** the
-   `catalog.commit` field in `routines/registry.yaml` to the same commit.
-   Moving one without the other makes the registry lie about what renders.
-3. Confirm `render-check` passes, then dispatch a run rather than waiting.
+2. After the catalog releases it, dispatch a run rather than waiting.
