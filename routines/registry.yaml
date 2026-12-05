@@ -11,8 +11,7 @@
 # its schedule lives in .github/workflows/issue-solver.yml, not here.
 version: 1
 catalog:
-  repository: dryvist/ai-llm-prompts
-  commit: 1dbf71d7a80db24a0b9ef1973736d25964ffc5fb
+  repository: jpe-ai-agents/ai-llm-prompts
   path_prefix: automation
 routines:
   issue-solver:

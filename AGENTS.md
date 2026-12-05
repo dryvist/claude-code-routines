@@ -15,24 +15,23 @@ routine here — that path is gone.
 
 ## How issue-solver gets its prompt
 
-The prompt body lives in `dryvist/ai-llm-prompts`, pinned through the
-`vendor/ai-llm-prompts` submodule. This repo owns only the consumer-side
-metadata:
+The prompt body lives in `jpe-ai-agents/ai-llm-prompts`. Each workflow checks it
+out into `vendor/ai-llm-prompts` with the shared `checkout-prompts` action, which
+names the catalog ref. This repo owns only the consumer-side metadata:
 
-- `routines/registry.yaml` — which catalog file to render, the pinned catalog
-  commit, and the allowed-tools list.
+- `routines/registry.yaml` — which catalog file to render and the allowed-tools
+  list.
 - `.github/workflows/issue-solver.yml` — the schedule (`0 0,12 * * *`), the
   GitHub App token, the model id, and the run step.
 
 `scripts/render-routine.sh issue-solver` strips OKF frontmatter and expands
-`<!-- include: fragment-<name>.md -->` markers from the pinned catalog. It exits
-nonzero on a missing or nested fragment. The workflow renders to
+`<!-- include: fragment-<name>.md -->` markers from the catalog. It exits nonzero
+on a missing or nested fragment. The workflow renders to
 `.rendered-issue-solver.md` and feeds that to the run step;
 `.github/workflows/render-check.yml` proves the same render works in CI.
 
-**Changing the prompt means changing the catalog**, then advancing the submodule
-and the `catalog.commit` field in `routines/registry.yaml` together. A repin
-without the registry field, or vice versa, is a lie about what actually renders.
+**Changing the prompt means changing the catalog.** Runs pick the change up after
+the catalog releases it.
 
 ## Attribution for issue-solver PRs
 
